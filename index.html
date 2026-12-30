@@ -141,12 +141,12 @@ function toggle(b, after, make) {
 }
 
 function list(L) {
-  const all = R[st.hero], top = Math.max(30, ...all.map(r => r.v)), max = Math.max(top, ...all.map(r => r.s ? Math.min(r.s[0], top * 1.3) : 0)) * 1.05;
+  const line = r => r.s || r.w, all = R[st.hero], top = Math.max(30, ...all.map(r => r.v)), max = Math.max(top, ...all.map(r => Math.min(line(r)[0], top * 1.3))) * 1.05;
   const t = el("table"), h = t.createTHead().insertRow(), body = t.createTBody();
   for (const [c, s] of [["", "순위"], ["", "그림"], ["", "이름"], ["plot", "막대"], ["", "피해량"]]) { const x = el("th", c); x.scope = "col"; x.style.padding = 0; x.append(el("span", "sr", s)); h.append(x); }
   for (const r of L) {
     const name = D.cards[r.c][0], tr = body.insertRow(); if (r.o) tr.className = "mine";
-    const p = el("td", "pic"), n = el("td", "nm"), q = el("td", "plot"); p.append(pic("cards", r.c)); q.append(plot(r.v, max, r.s));
+    const p = el("td", "pic"), n = el("td", "nm"), q = el("td", "plot"); p.append(pic("cards", r.c)); q.append(plot(r.v, max, line(r)));
     if (r.x) { const b = el("button", "", name); b.type = "button"; toggle(b, tr, () => { const m = el("tr", "more"), d = el("td"); d.colSpan = 5; d.append(info(r)); m.append(d); return m; }); n.append(b); } else n.append(name);
     if (r.o) n.append(el("span", "tag", "전용 카드"));
     tr.append(el("td", "rk", place(r)), p, n, q, el("td", "val", sign(r.v)));
